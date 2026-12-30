@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Lock, LogIn, UserPlus } from 'lucide-react';
+import { Eye, EyeOff, Lock, LogIn, UserPlus } from 'lucide-react';
 import { InstallAppButton } from '../components/InstallAppButton';
 import { AccountStatusModal } from '../components/modals/AccountStatusModal';
 import { ChronoHeroArt } from '../components/visuals/VisualBanners';
@@ -16,6 +16,7 @@ export function AuthView({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [blockedReason, setBlockedReason] = useState<string | null>(null);
@@ -69,6 +70,7 @@ export function AuthView({
             type="button"
             onClick={() => {
               setMode('login');
+              setShowPassword(false);
               setError(null);
             }}
             className={`py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
@@ -84,6 +86,7 @@ export function AuthView({
             type="button"
             onClick={() => {
               setMode('signup');
+              setShowPassword(false);
               setError(null);
             }}
             className={`py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
@@ -126,15 +129,30 @@ export function AuthView({
 
           <div className="space-y-1">
             <label className="text-xs font-medium text-zinc-300">Password</label>
-            <input
-              type="password"
-              required
-              minLength={mode === 'signup' ? 6 : 1}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={mode === 'signup' ? 'Min 6 characters' : 'Enter password'}
-              className="w-full px-3 py-2.5 text-sm rounded-lg border border-zinc-800 bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={mode === 'signup' ? 6 : 1}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={mode === 'signup' ? 'Min 6 characters' : 'Enter password'}
+                className="w-full px-3 py-2.5 pr-10 text-sm rounded-lg border border-zinc-800 bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/80 transition-colors cursor-pointer"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                title={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? (
+                  <EyeOff className="w-4 h-4" />
+                ) : (
+                  <Eye className="w-4 h-4" />
+                )}
+              </button>
+            </div>
           </div>
 
           <label className="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
